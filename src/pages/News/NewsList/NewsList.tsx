@@ -78,12 +78,8 @@ const SpotCard: React.FC<CardProps> = ({ item, variant }) => {
       <div
         className={`flex flex-1 flex-col ${compact ? 'p-[var(--space-4)]' : 'p-[var(--space-5)]'}`}
       >
-        <span
-          aria-hidden
-          className="block h-[3px] w-8 rounded-[var(--radius-full)] bg-[var(--color-accent-500)] transition-all duration-500 group-hover:w-14"
-        />
         <h3
-          className={`mt-3 font-bold leading-snug text-[var(--color-neutral-900)] transition-colors duration-300 group-hover:text-[var(--color-brand-700)] ${
+          className={`font-bold leading-snug text-[var(--color-neutral-900)] transition-colors duration-300 group-hover:text-[var(--color-brand-700)] ${
             variant === 'large' ? 'line-clamp-3 text-xl sm:text-2xl' : 'line-clamp-3 text-base'
           }`}
         >

@@ -123,10 +123,6 @@ const VideoCard: React.FC<{
       </span>
     </span>
     <span className="flex flex-1 flex-col gap-[var(--space-2)] p-[var(--space-4)]">
-      <span
-        aria-hidden
-        className="h-[3px] w-8 rounded-[var(--radius-full)] bg-[var(--color-accent-500)] transition-all duration-500 group-hover:w-14"
-      />
       <span className="line-clamp-2 text-[16px] font-semibold leading-6 text-[var(--color-neutral-900)] transition-colors duration-500 group-hover:text-[var(--color-brand-700)]">
         {item.title}
       </span>

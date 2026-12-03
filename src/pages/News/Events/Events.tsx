@@ -37,11 +37,7 @@ const FeaturedEvent: React.FC<{
       />
       <div className="relative grid grid-cols-1 items-center gap-[var(--space-8)] lg:grid-cols-[1fr_minmax(0,380px)]">
         <div>
-          <span
-            aria-hidden
-            className="block h-[3px] w-10 rounded-[var(--radius-full)] bg-[var(--color-accent-500)]"
-          />
-          <h2 className="mt-[var(--space-5)] text-2xl font-bold leading-tight text-[var(--color-neutral-0)] sm:text-3xl">
+          <h2 className="text-2xl font-bold leading-tight text-[var(--color-neutral-0)] sm:text-3xl">
             {item.title}
           </h2>
           <span className="mt-[var(--space-6)] inline-flex h-12 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-accent-500)] px-6 text-sm font-semibold text-[var(--color-brand-950)]">
@@ -84,10 +80,6 @@ const EventRow: React.FC<{ item: EventApiItem }> = ({ item }) => {
       to={`/news/events/${item.id}`}
       className={`group relative flex items-center gap-[var(--space-4)] overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-neutral-0)] p-[var(--space-4)] shadow-[var(--shadow-card)] transition-all duration-500 ${EASE} hover:-translate-y-0.5 sm:gap-[var(--space-5)] sm:p-[var(--space-5)]`}
     >
-      <span
-        aria-hidden
-        className={`absolute inset-y-0 left-0 w-1 origin-top scale-y-50 bg-[var(--color-accent-500)] opacity-60 transition-all duration-500 ${EASE} group-hover:scale-y-100 group-hover:opacity-100`}
-      />
       <h2 className="line-clamp-2 min-w-0 flex-1 text-base font-bold leading-snug text-[var(--color-neutral-900)] transition-colors duration-300 group-hover:text-[var(--color-brand-700)] sm:text-lg">
         {item.title}
       </h2>

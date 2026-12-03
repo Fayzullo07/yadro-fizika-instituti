@@ -207,11 +207,6 @@ const EventHero: React.FC<{ items: EventApiItem[] }> = ({ items }) => {
             className="flex flex-col items-start gap-[var(--space-6)]"
             style={{ translate: 'calc(var(--mx) * 14px) calc(var(--my) * 10px)' }}
           >
-            <span
-              aria-hidden
-              className="h-[3px] w-10 rounded-[var(--radius-full)] bg-[var(--color-accent-500)]"
-            />
-
             <h3 className="flex flex-wrap gap-x-[0.26em] text-[24px] font-bold leading-8 text-[var(--color-neutral-0)] md:text-[32px] md:leading-10">
               {title.split(' ').map((word, i) => (
                 <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
@@ -326,10 +321,6 @@ const EventHero: React.FC<{ items: EventApiItem[] }> = ({ items }) => {
                     transition: `opacity 900ms ${EASE} ${1100 + k * 140}ms, translate 1000ms ${EASE} ${1100 + k * 140}ms, transform 500ms ${EASE}, background-color 500ms, border-color 500ms, box-shadow 500ms`,
                   }}
                 >
-                  <span
-                    aria-hidden
-                    className="h-8 w-1 shrink-0 rounded-[var(--radius-full)] bg-[var(--color-accent-500)]"
-                  />
                   <span className="line-clamp-2 min-w-0 flex-1 text-[14px] leading-5 text-[var(--color-neutral-300)] transition-colors duration-500 group-hover:text-[var(--color-neutral-0)]">
                     {stripHtmlAndDecode(it.title)}
                   </span>

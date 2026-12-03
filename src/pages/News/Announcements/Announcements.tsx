@@ -76,10 +76,6 @@ const AnnouncementRow: React.FC<{
       to={`/news/announcements/${item.id}`}
       className={`group relative flex items-center gap-[var(--space-4)] overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-neutral-0)] p-[var(--space-4)] shadow-[var(--shadow-card)] transition-all duration-500 ${EASE} hover:-translate-y-0.5 sm:gap-[var(--space-5)] sm:p-[var(--space-5)]`}
     >
-      <span
-        aria-hidden
-        className={`absolute inset-y-0 left-0 w-1 origin-top scale-y-50 bg-[var(--color-accent-500)] opacity-60 transition-all duration-500 ${EASE} group-hover:scale-y-100 group-hover:opacity-100`}
-      />
       <div className="min-w-0 flex-1">
         <h2 className="line-clamp-2 text-base font-bold leading-snug text-[var(--color-neutral-900)] transition-colors duration-300 group-hover:text-[var(--color-brand-700)] sm:text-lg">
           {item.title}
