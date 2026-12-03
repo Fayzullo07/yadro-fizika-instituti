@@ -2,17 +2,12 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { EVENTS_PATH } from '@/routes/path';
-import { getDayMonth } from '@/utils/dateUtils';
 import { stripHtmlAndDecode } from '@/utils/htmlUtils';
 import type { EventApiItem } from '@/types';
 import { CONTAINER, SECTION_PAD } from './layout';
 import SectionHeader from './SectionHeader';
 import { EASE } from './motion';
 
-const SECOND = 1000;
-const MINUTE = 60 * SECOND;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
 const TILT = 6;
 
 /** Rising embers: [x%, size px, delay s, duration s]. */
@@ -33,103 +28,13 @@ const EMBERS: Array<[number, number, number, number]> = [
   [97, 2, 0.9, 12],
 ];
 
-/** Milliseconds until `target`, ticking every second. 0 until the first tick. */
-const useRemaining = (target: number) => {
-  const [now, setNow] = useState(0);
-
-  useEffect(() => {
-    const tick = () => setNow(Date.now());
-    const first = setTimeout(tick, 0);
-    const id = setInterval(tick, SECOND);
-    return () => {
-      clearTimeout(first);
-      clearInterval(id);
-    };
-  }, []);
-
-  return now ? target - now : 0;
-};
-
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pad = (n: number) => String(n).padStart(2, '0');
 
-/** Each character rises out of its own mask, one after another. */
-const RiseText: React.FC<{ text: string; active: boolean; delay?: number; className?: string }> = ({
-  text,
-  active,
-  delay = 0,
-  className = '',
-}) => (
-  <span aria-label={text} className={`flex ${className}`}>
-    {text.split('').map((ch, i) => (
-      <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-        <span
-          className={`inline-block ${active ? 'ev-char' : ''}`}
-          style={{
-            animationDelay: `${delay + i * 90}ms`,
-            transform: active ? undefined : 'translateY(115%)',
-          }}
-        >
-          <span className="ev-fill inline-block">{ch === ' ' ? '\u00a0' : ch}</span>
-        </span>
-      </span>
-    ))}
-  </span>
-);
-
-/** Countdown cell: the value drops in on every change, a rim traces its progress. */
-const CountTile: React.FC<{
-  value: number;
-  max: number;
-  label: string;
-  active: boolean;
-  index: number;
-}> = ({ value, max, label, active, index }) => (
-  <div
-    className="ab-anim relative flex size-[72px] flex-col items-center justify-center gap-[var(--space-1)] overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-brand-700)] bg-[var(--color-brand-900)] sm:size-[104px]"
-    style={{
-      opacity: active ? 1 : 0,
-      transform: active ? 'none' : 'translateY(24px) scale(0.85)',
-      transition: `opacity 800ms ${EASE} ${700 + index * 120}ms, transform 1000ms ${EASE} ${700 + index * 120}ms`,
-    }}
-  >
-    <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 size-full" fill="none">
-      <rect
-        x="1.5"
-        y="1.5"
-        width="97"
-        height="97"
-        rx="14"
-        pathLength="100"
-        stroke="rgba(245,158,11,0.95)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeDasharray={`${Math.min(100, (value / max) * 100)} 100`}
-        className="transition-[stroke-dasharray] duration-700 ease-out"
-      />
-    </svg>
-    <span className="overflow-hidden">
-      <span
-        key={value}
-        className="ev-tick block text-[24px] font-extrabold leading-none tabular-nums text-[var(--color-neutral-0)] sm:text-[32px]"
-      >
-        {pad(value)}
-      </span>
-    </span>
-    <span className="text-[10px] font-bold uppercase text-[var(--color-accent-500)] sm:text-[12px]">
-      {label}
-    </span>
-  </div>
-);
-
-/** Hero for the landing Events section: blurred poster backdrop, outlined date, glass countdown, 3D poster and a row of the next events. */
+/** Hero for the landing Events section: title, 3D poster and a row of the next events to switch between. */
 const EventHero: React.FC<{ items: EventApiItem[] }> = ({ items }) => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const [sel, setSel] = useState(0);
   const item = items[sel] ?? items[0];
-  const { day, month } = getDayMonth(item.created_at, language);
-  const remaining = useRemaining(new Date(item.created_at).getTime());
-  const upcoming = remaining > 0;
 
   const sectionRef = useRef<HTMLElement>(null);
   const posterRef = useRef<HTMLDivElement>(null);
@@ -139,17 +44,6 @@ const EventHero: React.FC<{ items: EventApiItem[] }> = ({ items }) => {
   const firstPoster = useRef(true);
   const [started, setStarted] = useState(false);
   const [settled, setSettled] = useState(false);
-
-  const units = [
-    { value: Math.floor(remaining / DAY), max: 60, label: t('landing.events.days') },
-    { value: Math.floor((remaining % DAY) / HOUR), max: 24, label: t('landing.events.hours') },
-    { value: Math.floor((remaining % HOUR) / MINUTE), max: 60, label: t('landing.events.minutes') },
-    {
-      value: Math.floor((remaining % MINUTE) / SECOND),
-      max: 60,
-      label: t('landing.events.seconds'),
-    },
-  ];
 
   const choose = (i: number) => {
     if (i === sel) return;
@@ -313,12 +207,13 @@ const EventHero: React.FC<{ items: EventApiItem[] }> = ({ items }) => {
             className="flex flex-col items-start gap-[var(--space-6)]"
             style={{ translate: 'calc(var(--mx) * 14px) calc(var(--my) * 10px)' }}
           >
-            <RiseText
-              text={`${day.padStart(2, '0')} ${month}`}
-              active={started}
-              delay={settled ? 0 : 200}
-              className="text-[64px] font-extrabold uppercase leading-none text-transparent [-webkit-text-stroke:2px_var(--color-accent-500)] md:text-[110px]"
-            />
+            <span className="flex items-center gap-[var(--space-3)] text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent-500)]">
+              <span
+                aria-hidden
+                className="h-[3px] w-8 rounded-[var(--radius-full)] bg-[var(--color-accent-500)]"
+              />
+              {t('events.subtitle')}
+            </span>
 
             <h3 className="flex flex-wrap gap-x-[0.26em] text-[24px] font-bold leading-8 text-[var(--color-neutral-0)] md:text-[32px] md:leading-10">
               {title.split(' ').map((word, i) => (
@@ -332,26 +227,6 @@ const EventHero: React.FC<{ items: EventApiItem[] }> = ({ items }) => {
                 </span>
               ))}
             </h3>
-
-            {upcoming && (
-              <div className="flex flex-col gap-[var(--space-3)]">
-                <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent-500)]">
-                  {t('landing.events.startsIn')}
-                </span>
-                <div className="flex gap-[var(--space-3)]">
-                  {units.map(({ value, max, label }, i) => (
-                    <CountTile
-                      key={label}
-                      value={value}
-                      max={max}
-                      label={label}
-                      active={started}
-                      index={i}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
 
             <Link
               ref={buttonRef}
@@ -442,7 +317,6 @@ const EventHero: React.FC<{ items: EventApiItem[] }> = ({ items }) => {
         {others.length > 0 && (
           <div className="grid gap-[var(--space-4)] md:grid-cols-3">
             {others.map(({ it, i }, k) => {
-              const d = getDayMonth(it.created_at, language);
               return (
                 <button
                   key={it.id}
@@ -455,9 +329,10 @@ const EventHero: React.FC<{ items: EventApiItem[] }> = ({ items }) => {
                     transition: `opacity 900ms ${EASE} ${1100 + k * 140}ms, translate 1000ms ${EASE} ${1100 + k * 140}ms, transform 500ms ${EASE}, background-color 500ms, border-color 500ms, box-shadow 500ms`,
                   }}
                 >
-                  <span className="shrink-0 text-[20px] font-extrabold uppercase tabular-nums text-[var(--color-accent-500)]">
-                    {d.day.padStart(2, '0')} {d.month}
-                  </span>
+                  <span
+                    aria-hidden
+                    className="h-8 w-1 shrink-0 rounded-[var(--radius-full)] bg-[var(--color-accent-500)]"
+                  />
                   <span className="line-clamp-2 min-w-0 flex-1 text-[14px] leading-5 text-[var(--color-neutral-300)] transition-colors duration-500 group-hover:text-[var(--color-neutral-0)]">
                     {stripHtmlAndDecode(it.title)}
                   </span>

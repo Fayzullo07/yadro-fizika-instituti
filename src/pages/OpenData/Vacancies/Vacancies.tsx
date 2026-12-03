@@ -179,11 +179,6 @@ const Vacancies: React.FC = () => {
                       <span className="block text-[16px] font-bold leading-6 text-[var(--color-neutral-900)]">
                         {stripHtmlAndDecode(vacancy.name)}
                       </span>
-                      {vacancy.created_at && (
-                        <span className="mt-[var(--space-1)] block text-[14px] leading-5 text-[var(--color-neutral-500)]">
-                          {vacancy.created_at}
-                        </span>
-                      )}
                     </button>
                   </li>
                 );

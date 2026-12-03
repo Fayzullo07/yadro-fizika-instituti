@@ -5,7 +5,6 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Loading from '@/components/shared/Loading/Loading';
 import PageTitle from '@/components/shared/PageTitle/PageTitle';
 import RetryImage from '@/components/shared/RetryImage/RetryImage';
-import { formatDate } from '@/utils/dateUtils';
 import Reveal from '@/pages/Landing/sections/Reveal';
 import type { GalleryItem, Language } from '@/types';
 
@@ -27,8 +26,7 @@ const VIEW_LABEL: Record<Language, string> = {
 
 const GalleryCard: React.FC<{
   item: GalleryItem;
-  language: string;
-}> = ({ item, language }) => {
+}> = ({ item }) => {
   const [loaded, setLoaded] = useState(false);
 
   return (
@@ -48,9 +46,6 @@ const GalleryCard: React.FC<{
         <h3 className="line-clamp-2 text-[16px] font-semibold leading-6 text-[var(--color-neutral-900)] transition-colors duration-500 group-hover:text-[var(--color-brand-700)]">
           {item.title || '-'}
         </h3>
-        <span className="text-[13px] text-[var(--color-neutral-500)]">
-          {formatDate(item.created_at, language)}
-        </span>
       </div>
     </Link>
   );
@@ -74,7 +69,7 @@ const FeaturedAlbum: React.FC<{ item: GalleryItem; language: Language }> = ({ it
     </Link>
     <div className="flex flex-col items-start gap-[var(--space-4)]">
       <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent-500)]">
-        {NEW_ALBUM_LABEL[language] ?? NEW_ALBUM_LABEL.uz} · {formatDate(item.created_at, language)}
+        {NEW_ALBUM_LABEL[language] ?? NEW_ALBUM_LABEL.uz}
       </span>
       <h2 className="line-clamp-4 text-[24px] font-bold leading-8 text-[var(--color-neutral-0)] md:text-[32px] md:leading-10">
         {item.title}
@@ -157,7 +152,7 @@ const Gallery: React.FC = () => {
             <div className="grid grid-cols-1 gap-x-[var(--space-5)] gap-y-[var(--space-8)] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {items.slice(1).map((item, i) => (
                 <Reveal key={item.id} delay={(i % 4) * 80}>
-                  <GalleryCard item={item} language={language} />
+                  <GalleryCard item={item} />
                 </Reveal>
               ))}
             </div>

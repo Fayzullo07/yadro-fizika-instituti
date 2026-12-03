@@ -1,7 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { usePublicationById } from '@/hooks/usePublications';
-import { formatDate } from '@/utils/dateUtils';
 import Loading from '@/components/shared/Loading/Loading';
 import BackButton from '@/components/shared/BackButton/BackButton';
 import { PublicationType } from '@/services/api';
@@ -15,7 +14,7 @@ const backPathByType: Record<string, string> = {
 
 const PublicationDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const { data, loading, error } = usePublicationById(id || '');
 
   const item = data?.data;
@@ -49,40 +48,7 @@ const PublicationDetail: React.FC = () => {
       <article className="bg-[var(--color-neutral-0)] border border-[var(--color-neutral-100)] rounded-[var(--radius-lg)] overflow-hidden">
         {/* Header */}
         <div className="bg-[var(--color-brand-700)] px-4 sm:px-6 py-4 sm:py-5">
-          <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1.5 mb-2 sm:mb-3">
-            <span className="inline-flex items-center gap-1.5 text-[var(--color-neutral-0)]/70 text-xs sm:text-sm">
-              <svg
-                className="w-3.5 h-3.5 sm:w-4 sm:h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
-              </svg>
-              {item.type_label}
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[var(--color-neutral-0)]/70 text-xs sm:text-sm">
-              <svg
-                className="w-3.5 h-3.5 sm:w-4 sm:h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
-              {formatDate(item.created_at, language)}
-            </span>
-          </div>
+          <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1.5 mb-2 sm:mb-3"></div>
           <h1 className="text-[var(--color-neutral-0)] font-bold text-lg sm:text-2xl leading-snug">
             {item.title}
           </h1>

@@ -1,7 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAbstracts } from '@/hooks/usePublications';
-import { formatDate } from '@/utils/dateUtils';
 import Loading from '@/components/shared/Loading/Loading';
 import PageTitle from '@/components/shared/PageTitle/PageTitle';
 import Pagination from '@/components/shared/Pagination';
@@ -20,7 +19,7 @@ const TINTS = [
 ];
 
 const PaperCard: React.FC<{ item: PublicationItem; index: number }> = ({ item, index }) => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const tint = TINTS[index % TINTS.length];
 
   return (
@@ -70,10 +69,7 @@ const PaperCard: React.FC<{ item: PublicationItem; index: number }> = ({ item, i
             {item.title}
           </h3>
         </Link>
-        <div className="mt-auto flex items-center justify-between gap-[var(--space-3)] border-t border-[var(--color-neutral-100)] pt-[var(--space-3)]">
-          <span className="text-[12px] text-[var(--color-neutral-500)]">
-            {formatDate(item.created_at, language)}
-          </span>
+        <div className="mt-auto flex items-center justify-end gap-[var(--space-3)] border-t border-[var(--color-neutral-100)] pt-[var(--space-3)]">
           <span className="flex items-center gap-[var(--space-2)]">
             <a
               href={item.file}

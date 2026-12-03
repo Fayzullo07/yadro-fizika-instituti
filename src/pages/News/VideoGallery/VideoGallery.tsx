@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useVideoGallery } from '@/hooks/useVideoGallery';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { formatDate } from '@/utils/dateUtils';
 import Loading from '@/components/shared/Loading/Loading';
 import PageTitle from '@/components/shared/PageTitle/PageTitle';
 import Reveal from '@/pages/Landing/sections/Reveal';
@@ -104,9 +103,8 @@ const VideoThumb: React.FC<{ item: VideoGalleryItem; quality: string }> = ({ ite
 
 const VideoCard: React.FC<{
   item: VideoGalleryItem;
-  language: string;
   onClick: () => void;
-}> = ({ item, language, onClick }) => (
+}> = ({ item, onClick }) => (
   <button
     type="button"
     onClick={onClick}
@@ -125,9 +123,10 @@ const VideoCard: React.FC<{
       </span>
     </span>
     <span className="flex flex-1 flex-col gap-[var(--space-2)] p-[var(--space-4)]">
-      <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--color-accent-600)]">
-        {formatDate(item.created_at, language)}
-      </span>
+      <span
+        aria-hidden
+        className="h-[3px] w-8 rounded-[var(--radius-full)] bg-[var(--color-accent-500)] transition-all duration-500 group-hover:w-14"
+      />
       <span className="line-clamp-2 text-[16px] font-semibold leading-6 text-[var(--color-neutral-900)] transition-colors duration-500 group-hover:text-[var(--color-brand-700)]">
         {item.title}
       </span>
@@ -203,7 +202,7 @@ const VideoGallery: React.FC = () => {
         <div className="grid grid-cols-1 gap-[var(--space-6)] pt-[var(--space-2)] sm:grid-cols-2 xl:grid-cols-3">
           {items.map((item, i) => (
             <Reveal key={item.id} delay={(i % 3) * 80}>
-              <VideoCard item={item} language={language} onClick={() => openModal(item)} />
+              <VideoCard item={item} onClick={() => openModal(item)} />
             </Reveal>
           ))}
         </div>

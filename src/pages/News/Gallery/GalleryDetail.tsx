@@ -4,7 +4,6 @@ import { Image } from 'antd';
 import { useGalleryById, useGalleries } from '@/hooks/useGalleries';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useImageRetry } from '@/hooks/useImageRetry';
-import { formatDate } from '@/utils/dateUtils';
 import Loading from '@/components/shared/Loading/Loading';
 import PageTitle from '@/components/shared/PageTitle/PageTitle';
 import BackButton from '@/components/shared/BackButton/BackButton';
@@ -111,23 +110,6 @@ const GalleryDetail: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex items-center gap-[var(--space-2)] text-[14px] text-[var(--color-neutral-500)]">
-                <svg
-                  className="size-4 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                  />
-                </svg>
-                <span>{formatDate(displayItem.created_at, language)}</span>
-              </div>
-
               {displayItem.images.length > 0 && (
                 <div className="grid grid-cols-2 gap-[var(--space-3)] sm:grid-cols-3 xl:grid-cols-4">
                   {displayItem.images.map((img) => (
@@ -186,9 +168,6 @@ const GalleryDetail: React.FC = () => {
                             {g.title}
                           </p>
                         )}
-                        <p className="text-[12px] text-[var(--color-neutral-500)]">
-                          {formatDate(g.created_at, language)}
-                        </p>
                       </div>
                     </Link>
                   ))}

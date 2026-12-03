@@ -1,7 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDissertations } from '@/hooks/usePublications';
-import { formatDate } from '@/utils/dateUtils';
 import Loading from '@/components/shared/Loading/Loading';
 import PageTitle from '@/components/shared/PageTitle/PageTitle';
 import Pagination from '@/components/shared/Pagination';
@@ -14,7 +13,7 @@ const EASE = 'ease-[cubic-bezier(0.22,1,0.36,1)]';
 
 /** Wide dark row: big outlined number, graduation cap, title and actions. */
 const DissertationRow: React.FC<{ item: PublicationItem; index: number }> = ({ item, index }) => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <article
@@ -56,9 +55,6 @@ const DissertationRow: React.FC<{ item: PublicationItem; index: number }> = ({ i
               />
             </svg>
             {item.type_label || t('nav.laboratoriyalar.disertatsiya')}
-            <span className="text-[var(--color-neutral-300)]/70">
-              · {formatDate(item.created_at, language)}
-            </span>
           </span>
           <h3 className="line-clamp-3 text-[18px] font-semibold leading-7 text-[var(--color-neutral-0)] transition-transform duration-500 group-hover:translate-x-1 md:text-[20px]">
             {item.title}

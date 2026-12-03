@@ -4,7 +4,6 @@ import { Image } from 'antd';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useEventById } from '@/hooks/useEvents';
 import { useImageRetry } from '@/hooks/useImageRetry';
-import { formatDate } from '@/utils/dateUtils';
 import { sanitizeDocumentHtml } from '@/utils/htmlUtils';
 import Loading from '@/components/shared/Loading/Loading';
 import PageTitle from '@/components/shared/PageTitle/PageTitle';
@@ -101,12 +100,6 @@ const EventDetail: React.FC = () => {
             </div>
           </div>
         )}
-
-        <div className="px-4 py-4 sm:px-6 sm:py-5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-600)]">
-            {formatDate(item.created_at, language)}
-          </span>
-        </div>
 
         {item.duties && (
           <div
