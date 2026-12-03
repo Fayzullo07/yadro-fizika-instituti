@@ -37,13 +37,10 @@ const FeaturedEvent: React.FC<{
       />
       <div className="relative grid grid-cols-1 items-center gap-[var(--space-8)] lg:grid-cols-[1fr_minmax(0,380px)]">
         <div>
-          <span className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent-500)]">
-            <span
-              aria-hidden
-              className="h-[3px] w-8 rounded-[var(--radius-full)] bg-[var(--color-accent-500)]"
-            />
-            {t('events.subtitle')}
-          </span>
+          <span
+            aria-hidden
+            className="block h-[3px] w-10 rounded-[var(--radius-full)] bg-[var(--color-accent-500)]"
+          />
           <h2 className="mt-[var(--space-5)] text-2xl font-bold leading-tight text-[var(--color-neutral-0)] sm:text-3xl">
             {item.title}
           </h2>

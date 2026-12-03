@@ -207,13 +207,10 @@ const EventHero: React.FC<{ items: EventApiItem[] }> = ({ items }) => {
             className="flex flex-col items-start gap-[var(--space-6)]"
             style={{ translate: 'calc(var(--mx) * 14px) calc(var(--my) * 10px)' }}
           >
-            <span className="flex items-center gap-[var(--space-3)] text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent-500)]">
-              <span
-                aria-hidden
-                className="h-[3px] w-8 rounded-[var(--radius-full)] bg-[var(--color-accent-500)]"
-              />
-              {t('events.subtitle')}
-            </span>
+            <span
+              aria-hidden
+              className="h-[3px] w-10 rounded-[var(--radius-full)] bg-[var(--color-accent-500)]"
+            />
 
             <h3 className="flex flex-wrap gap-x-[0.26em] text-[24px] font-bold leading-8 text-[var(--color-neutral-0)] md:text-[32px] md:leading-10">
               {title.split(' ').map((word, i) => (
